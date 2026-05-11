@@ -121,6 +121,7 @@
     <ClInclude Include="FuentePotencia.h" />
     <ClInclude Include="ISensorizable.h" />
     <ClInclude Include="Robot.h" />
+    <ClInclude Include="TipoRobot.h" />
     <ClInclude Include="UnidadControl.h" />
     <ClInclude Include="UnidadRobotica.h" />
   </ItemGroup>
@@ -131,6 +132,7 @@
     <ClCompile Include="Firmware.cpp" />
     <ClCompile Include="FuentePotencia.cpp" />
     <ClCompile Include="Robot.cpp" />
+    <ClCompile Include="TipoRobot.cpp" />
     <ClCompile Include="UnidadControl.cpp" />
     <ClCompile Include="UnidadRobotica.cpp" />
   </ItemGroup>

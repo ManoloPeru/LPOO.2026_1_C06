@@ -31,7 +31,7 @@ namespace SGELProdAutomController {
     UnidadRobotica^ RobotController::ConsultarUnidad(String^ serialId) {
 		// Validar que el Serial ID no esté vacío
         if (String::IsNullOrEmpty(serialId)) {
-            Console::WriteLine("Error: Serial ID vacío.");
+            Console::WriteLine("Error: Serial ID no puede ser vacío.");
             return nullptr;
         }
 		// Buscar el robot en el repositorio
@@ -42,6 +42,7 @@ namespace SGELProdAutomController {
                 return robot;
             }
         }
+		
         Console::WriteLine("Robot no encontrado con Serial ID: {0}", serialId);
 		// Robot no encontrado
         return nullptr;
@@ -103,5 +104,30 @@ namespace SGELProdAutomController {
     bool RobotController::ExisteUnidad(String^ serialId) {
 		// Utilizar el método ConsultarUnidad para verificar si el robot existe
         return ConsultarUnidad(serialId) != nullptr;
+    }
+
+
+
+    List<UnidadRobotica^>^ RobotController::ConsultarIdTipo(String^ serialId, String^ tipoRobot) {
+        List<UnidadRobotica^>^ listaFiltrada = gcnew List<UnidadRobotica^>();
+        // Validar que el Serial ID no esté vacío
+        if (String::IsNullOrEmpty(serialId) && String::IsNullOrEmpty(tipoRobot)) {
+            Console::WriteLine("Error: Serial ID o Tipo rabot no pueden ser vacíos.");
+            return listaFiltrada;
+        }
+        // Buscar el robot en el repositorio
+        for each (UnidadRobotica ^ robot in repositorio) {
+            // Comparar Serial ID ignorando mayúsculas/minúsculas
+            if (robot->getSerialId()->Equals(serialId, StringComparison::OrdinalIgnoreCase)) {
+                // Robot encontrado
+                listaFiltrada->Add(robot);
+            }
+            else if (robot->getTipo()->Equals(tipoRobot, StringComparison::OrdinalIgnoreCase)) {
+                // Robot encontrado
+                listaFiltrada->Add(robot);
+            }
+        }
+		// retorna la lista filtrada de robots que coinciden con el Serial ID o el Tipo de robot, si no se encuentra ningún robot coincidente, la lista estará vacía
+        return listaFiltrada;
     }
 }

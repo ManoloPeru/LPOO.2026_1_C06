@@ -3,8 +3,10 @@
 namespace SGELProdAutomView {
 
 	using namespace System;
+	using namespace System::IO;
 	using namespace System::ComponentModel;
 	using namespace System::Collections;
+	using namespace System::Collections::Generic;
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
@@ -23,12 +25,14 @@ namespace SGELProdAutomView {
 			//
 			//TODO: agregar código de constructor aquí
 			//
+			
 		}
 
-		frmNuevoUnidadRobotica(RobotController^ robotController)
+		frmNuevoUnidadRobotica(RobotController^ robotController, TipoRobotController^ tipoRobotController)
 		{	// Constructor que recibe una instancia del controlador para poder registrar la nueva unidad robótica
 			InitializeComponent();
 			this->robotController = robotController;
+			this->tipoRobotController = tipoRobotController;
 		}
 
 	protected:
@@ -49,7 +53,7 @@ namespace SGELProdAutomView {
 	private: System::Windows::Forms::Label^ label2;
 	private: System::Windows::Forms::TextBox^ txtUbicacion;
 
-	private: System::Windows::Forms::TextBox^ txtTipo;
+
 	private: System::Windows::Forms::TextBox^ txtAlias;
 	private: System::Windows::Forms::TextBox^ txtSerialId;
 	private: System::Windows::Forms::Label^ label6;
@@ -57,7 +61,9 @@ namespace SGELProdAutomView {
 	private: System::Windows::Forms::Label^ label4;
 	private: System::Windows::Forms::Label^ label1;
 	private: RobotController^ robotController;	// Variable para almacenar la instancia del controlador y poder registrar la nueva unidad robótica
+	private: TipoRobotController^ tipoRobotController;	// Variable para almacenar la instancia del controlador de tipos de robots y poder cargar los tipos disponibles en el ComboBox cmbTipoRobot
 	private: System::Windows::Forms::ComboBox^ cmbEstado;
+	private: System::Windows::Forms::ComboBox^ cmbTipoRobot;
 
 	private:
 		/// <summary>
@@ -78,13 +84,13 @@ namespace SGELProdAutomView {
 			this->cmbEstado = (gcnew System::Windows::Forms::ComboBox());
 			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->txtUbicacion = (gcnew System::Windows::Forms::TextBox());
-			this->txtTipo = (gcnew System::Windows::Forms::TextBox());
 			this->txtAlias = (gcnew System::Windows::Forms::TextBox());
 			this->txtSerialId = (gcnew System::Windows::Forms::TextBox());
 			this->label6 = (gcnew System::Windows::Forms::Label());
 			this->label5 = (gcnew System::Windows::Forms::Label());
 			this->label4 = (gcnew System::Windows::Forms::Label());
 			this->label1 = (gcnew System::Windows::Forms::Label());
+			this->cmbTipoRobot = (gcnew System::Windows::Forms::ComboBox());
 			this->grpBoxPrincipal->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -120,10 +126,10 @@ namespace SGELProdAutomView {
 			// 
 			// grpBoxPrincipal
 			// 
+			this->grpBoxPrincipal->Controls->Add(this->cmbTipoRobot);
 			this->grpBoxPrincipal->Controls->Add(this->cmbEstado);
 			this->grpBoxPrincipal->Controls->Add(this->label2);
 			this->grpBoxPrincipal->Controls->Add(this->txtUbicacion);
-			this->grpBoxPrincipal->Controls->Add(this->txtTipo);
 			this->grpBoxPrincipal->Controls->Add(this->txtAlias);
 			this->grpBoxPrincipal->Controls->Add(this->txtSerialId);
 			this->grpBoxPrincipal->Controls->Add(this->label6);
@@ -148,7 +154,7 @@ namespace SGELProdAutomView {
 			this->cmbEstado->FormattingEnabled = true;
 			this->cmbEstado->Location = System::Drawing::Point(190, 201);
 			this->cmbEstado->Name = L"cmbEstado";
-			this->cmbEstado->Size = System::Drawing::Size(403, 30);
+			this->cmbEstado->Size = System::Drawing::Size(215, 30);
 			this->cmbEstado->TabIndex = 4;
 			// 
 			// label2
@@ -170,16 +176,6 @@ namespace SGELProdAutomView {
 			this->txtUbicacion->Name = L"txtUbicacion";
 			this->txtUbicacion->Size = System::Drawing::Size(403, 28);
 			this->txtUbicacion->TabIndex = 5;
-			// 
-			// txtTipo
-			// 
-			this->txtTipo->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
-				static_cast<System::Int32>(static_cast<System::Byte>(192)));
-			this->txtTipo->Location = System::Drawing::Point(190, 152);
-			this->txtTipo->Margin = System::Windows::Forms::Padding(5);
-			this->txtTipo->Name = L"txtTipo";
-			this->txtTipo->Size = System::Drawing::Size(403, 28);
-			this->txtTipo->TabIndex = 3;
 			// 
 			// txtAlias
 			// 
@@ -241,6 +237,16 @@ namespace SGELProdAutomView {
 			this->label1->TabIndex = 0;
 			this->label1->Text = L"Identificador:";
 			// 
+			// cmbTipoRobot
+			// 
+			this->cmbTipoRobot->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+				static_cast<System::Int32>(static_cast<System::Byte>(192)));
+			this->cmbTipoRobot->FormattingEnabled = true;
+			this->cmbTipoRobot->Location = System::Drawing::Point(190, 150);
+			this->cmbTipoRobot->Name = L"cmbTipoRobot";
+			this->cmbTipoRobot->Size = System::Drawing::Size(215, 30);
+			this->cmbTipoRobot->TabIndex = 3;
+			// 
 			// frmNuevoUnidadRobotica
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
@@ -261,6 +267,19 @@ namespace SGELProdAutomView {
 		// Método para manejar el evento de carga del formulario, donde se pueden inicializar componentes o cargar datos necesarios para el registro de la nueva unidad robótica
 	private: System::Void frmNuevoUnidadRobotica_Load(System::Object^ sender, System::EventArgs^ e) {
 		// Aquí puedes agregar la lógica para inicializar componentes o cargar datos necesarios para el registro de la nueva unidad robótica
+		
+		List<TipoRobot^>^ listaTiposRobot = this->tipoRobotController->ListarTiposRobot();
+		List<KeyValuePair<String^, String^>>^ items = gcnew List<KeyValuePair<String^, String^>>();
+		for each (TipoRobot ^ obj in listaTiposRobot) {
+			int id = obj->getIdTipoRobot();
+			String^ nombre = obj->getTipoRobot();
+			items->Add(KeyValuePair<String^, String^>(id.ToString(), nombre));
+		}
+		cmbTipoRobot->DataSource = items;
+		cmbTipoRobot->DisplayMember = "Value"; // muestra el nombre
+		cmbTipoRobot->ValueMember = "Key";     // mantiene el ID como valor
+		cmbTipoRobot->SelectedIndex = -1;      // opcional: sin selección inicial 
+		 
 		// Por ejemplo, podrías cargar los posibles estados operativos en el ComboBox cmbEstado
 		this->cmbEstado->Items->Add("Operativo");
 		this->cmbEstado->Items->Add("En Mantenimiento");
@@ -272,11 +291,12 @@ namespace SGELProdAutomView {
 		// Aquí puedes agregar la lógica para grabar la nueva Unidad Robótica utilizando el controlador
 		String^ SerialId = txtSerialId->Text;
 		String^ alias = txtAlias->Text;
-		String^ tipo = txtTipo->Text;
+		String^ tipo = cmbTipoRobot->SelectedValue->ToString();
 		String^ estado = "";
 		if (cmbEstado->SelectedIndex != -1) {
 			// Si se ha seleccionado un estado en el ComboBox, se obtiene el valor seleccionado
-			estado = cmbEstado->SelectedItem->ToString(); 
+			String^ idEstado = cmbEstado->SelectedItem->ToString(); // Obtener el Id del estado seleccionado
+			estado = cmbEstado->Text; // Obtener el nombre del estado seleccionado
 		}
 		String^ ubicacion = txtUbicacion->Text;
 		// Validar los campos antes de guardar

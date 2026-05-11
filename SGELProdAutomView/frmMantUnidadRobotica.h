@@ -5,6 +5,7 @@
 namespace SGELProdAutomView {
 
 	using namespace System;
+	using namespace System::IO;
 	using namespace System::ComponentModel;
 	using namespace System::Collections;
 	using namespace System::Collections::Generic;
@@ -27,6 +28,9 @@ namespace SGELProdAutomView {
 			//TODO: agregar código de constructor aquí
 			//
 			this->robotController = gcnew RobotController();
+			// Construye la ruta completa del directorio donde se almacenarán los archivos de datos, esto se puede modificar según sea necesario
+			String^ pathArchivo = Path::Combine(Directory::GetParent(Directory::GetParent(Application::StartupPath)->FullName)->FullName, "BD\\TXT\\");
+			this->tipoRobotController = gcnew TipoRobotController(pathArchivo);
 		}
 
 	protected:
@@ -63,12 +67,17 @@ namespace SGELProdAutomView {
 
 
 
-	private: RobotController^ robotController;
+	private: RobotController^ robotController; // Variable para almacenar la instancia del controlador y poder realizar las operaciones de consulta, edición y eliminación de unidades robóticas
+	private: TipoRobotController^ tipoRobotController;	// Variable para almacenar la instancia del controlador de tipos de robots y poder cargar los tipos disponibles en el ComboBox cmbTipoRobot
+
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colSerialId;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colAlias;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colTipo;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colEstado;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ colUbicacion;
+	private: System::Windows::Forms::ComboBox^ cmbTipoRobot;
+
+	private: System::Windows::Forms::Label^ label2;
 
 
 
@@ -88,8 +97,8 @@ namespace SGELProdAutomView {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle3 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
-			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle4 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle1 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
+			System::Windows::Forms::DataGridViewCellStyle^ dataGridViewCellStyle2 = (gcnew System::Windows::Forms::DataGridViewCellStyle());
 			this->btnEliminar = (gcnew System::Windows::Forms::Button());
 			this->btnEditar = (gcnew System::Windows::Forms::Button());
 			this->btnNuevo = (gcnew System::Windows::Forms::Button());
@@ -100,6 +109,8 @@ namespace SGELProdAutomView {
 			this->colEstado = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->colUbicacion = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
+			this->cmbTipoRobot = (gcnew System::Windows::Forms::ComboBox());
+			this->label2 = (gcnew System::Windows::Forms::Label());
 			this->btnLimpiar = (gcnew System::Windows::Forms::Button());
 			this->btnBuscar = (gcnew System::Windows::Forms::Button());
 			this->txtSerialId = (gcnew System::Windows::Forms::TextBox());
@@ -157,30 +168,30 @@ namespace SGELProdAutomView {
 			// 
 			this->dgvLista->BackgroundColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(192)));
-			dataGridViewCellStyle3->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle3->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)),
+			dataGridViewCellStyle1->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)),
 				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(192)));
-			dataGridViewCellStyle3->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular,
+			dataGridViewCellStyle1->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular,
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			dataGridViewCellStyle3->ForeColor = System::Drawing::SystemColors::WindowText;
-			dataGridViewCellStyle3->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle3->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle3->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
-			this->dgvLista->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+			dataGridViewCellStyle1->ForeColor = System::Drawing::SystemColors::WindowText;
+			dataGridViewCellStyle1->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle1->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle1->WrapMode = System::Windows::Forms::DataGridViewTriState::True;
+			this->dgvLista->ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
 			this->dgvLista->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvLista->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(5) {
 				this->colSerialId,
 					this->colAlias, this->colTipo, this->colEstado, this->colUbicacion
 			});
-			dataGridViewCellStyle4->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
-			dataGridViewCellStyle4->BackColor = System::Drawing::SystemColors::Window;
-			dataGridViewCellStyle4->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular,
+			dataGridViewCellStyle2->Alignment = System::Windows::Forms::DataGridViewContentAlignment::MiddleLeft;
+			dataGridViewCellStyle2->BackColor = System::Drawing::SystemColors::Window;
+			dataGridViewCellStyle2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular,
 				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			dataGridViewCellStyle4->ForeColor = System::Drawing::SystemColors::ControlText;
-			dataGridViewCellStyle4->SelectionBackColor = System::Drawing::SystemColors::Highlight;
-			dataGridViewCellStyle4->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
-			dataGridViewCellStyle4->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
-			this->dgvLista->DefaultCellStyle = dataGridViewCellStyle4;
+			dataGridViewCellStyle2->ForeColor = System::Drawing::SystemColors::ControlText;
+			dataGridViewCellStyle2->SelectionBackColor = System::Drawing::SystemColors::Highlight;
+			dataGridViewCellStyle2->SelectionForeColor = System::Drawing::SystemColors::HighlightText;
+			dataGridViewCellStyle2->WrapMode = System::Windows::Forms::DataGridViewTriState::False;
+			this->dgvLista->DefaultCellStyle = dataGridViewCellStyle2;
 			this->dgvLista->Location = System::Drawing::Point(13, 127);
 			this->dgvLista->Margin = System::Windows::Forms::Padding(4);
 			this->dgvLista->Name = L"dgvLista";
@@ -224,6 +235,8 @@ namespace SGELProdAutomView {
 			// 
 			// groupBox1
 			// 
+			this->groupBox1->Controls->Add(this->cmbTipoRobot);
+			this->groupBox1->Controls->Add(this->label2);
 			this->groupBox1->Controls->Add(this->btnLimpiar);
 			this->groupBox1->Controls->Add(this->btnBuscar);
 			this->groupBox1->Controls->Add(this->txtSerialId);
@@ -239,13 +252,35 @@ namespace SGELProdAutomView {
 			this->groupBox1->TabStop = false;
 			this->groupBox1->Text = L"Criterios de Búsqueda";
 			// 
+			// cmbTipoRobot
+			// 
+			this->cmbTipoRobot->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(255)),
+				static_cast<System::Int32>(static_cast<System::Byte>(192)));
+			this->cmbTipoRobot->FormattingEnabled = true;
+			this->cmbTipoRobot->Location = System::Drawing::Point(517, 43);
+			this->cmbTipoRobot->Name = L"cmbTipoRobot";
+			this->cmbTipoRobot->Size = System::Drawing::Size(201, 30);
+			this->cmbTipoRobot->TabIndex = 5;
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->Location = System::Drawing::Point(377, 49);
+			this->label2->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(133, 24);
+			this->label2->TabIndex = 4;
+			this->label2->Text = L"Tipo de robot :";
+			// 
 			// btnLimpiar
 			// 
 			this->btnLimpiar->BackColor = System::Drawing::SystemColors::ControlDarkDark;
 			this->btnLimpiar->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnLimpiar->ForeColor = System::Drawing::SystemColors::Control;
-			this->btnLimpiar->Location = System::Drawing::Point(552, 43);
+			this->btnLimpiar->Location = System::Drawing::Point(911, 43);
 			this->btnLimpiar->Margin = System::Windows::Forms::Padding(4);
 			this->btnLimpiar->Name = L"btnLimpiar";
 			this->btnLimpiar->Size = System::Drawing::Size(98, 34);
@@ -260,7 +295,7 @@ namespace SGELProdAutomView {
 			this->btnBuscar->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnBuscar->ForeColor = System::Drawing::SystemColors::Control;
-			this->btnBuscar->Location = System::Drawing::Point(446, 43);
+			this->btnBuscar->Location = System::Drawing::Point(792, 43);
 			this->btnBuscar->Margin = System::Windows::Forms::Padding(4);
 			this->btnBuscar->Name = L"btnBuscar";
 			this->btnBuscar->Size = System::Drawing::Size(98, 34);
@@ -275,10 +310,10 @@ namespace SGELProdAutomView {
 				static_cast<System::Int32>(static_cast<System::Byte>(192)));
 			this->txtSerialId->Font = (gcnew System::Drawing::Font(L"Microsoft Sans Serif", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtSerialId->Location = System::Drawing::Point(123, 46);
+			this->txtSerialId->Location = System::Drawing::Point(98, 46);
 			this->txtSerialId->Margin = System::Windows::Forms::Padding(4);
 			this->txtSerialId->Name = L"txtSerialId";
-			this->txtSerialId->Size = System::Drawing::Size(276, 28);
+			this->txtSerialId->Size = System::Drawing::Size(220, 28);
 			this->txtSerialId->TabIndex = 1;
 			// 
 			// label1
@@ -315,6 +350,23 @@ namespace SGELProdAutomView {
 #pragma endregion
 		// Método para mostrar la lista de unidadRoboticaes en el DataGridView
 	private: System::Void frmMantUnidadRobotica_Load(System::Object^ sender, System::EventArgs^ e) {
+		//Paso 1: Listamos los Tipos de Robot desde el archivo tipoRobot.txt
+		List<TipoRobot^>^ listaTiposRobot = this->tipoRobotController->ListarTiposRobot();
+		//Paso 2: Cargamos los tipos de robot en el ComboBox cmbTipoRobot, mostrando el nombre pero manteniendo el ID como valor
+		List<KeyValuePair<String^, String^>>^ items = gcnew List<KeyValuePair<String^, String^>>();
+		for each (TipoRobot ^ obj in listaTiposRobot) {
+			//Paso 3: Agregamos cada tipo de robot a la lista de items para el ComboBox, utilizando el ID como clave y el nombre como valor
+			int id = obj->getIdTipoRobot();
+			String^ nombre = obj->getTipoRobot();
+			// Agregar el tipo de robot a la lista de items para el ComboBox
+			items->Add(KeyValuePair<String^, String^>(id.ToString(), nombre));
+		}
+		// Configurar el ComboBox para mostrar el nombre pero mantener el ID como valor
+		cmbTipoRobot->DataSource = items;
+		cmbTipoRobot->DisplayMember = "Value"; // muestra el nombre
+		cmbTipoRobot->ValueMember = "Key";     // mantiene el ID como valor
+		cmbTipoRobot->SelectedIndex = -1;      // opcional: sin selección inicial
+
 		// Cargar los unidadRoboticaes en el DataGridView al iniciar el formulario
 		// Aquí deberías llamar a tu controlador para obtener la lista de unidadRoboticaes y llenarla en el DataGridView
 		List<UnidadRobotica^>^ listaUnidadRoboticas = this->robotController->ListarUnidades();
@@ -325,20 +377,26 @@ namespace SGELProdAutomView {
 	private: System::Void btnBuscar_Click(System::Object^ sender, System::EventArgs^ e) {
 		// Obtener el idStatus del operador a buscar
 		String^ serialId = txtSerialId->Text;
-		// Crear una instancia del controlador y buscar el operador por idStatus
-		UnidadRobotica^ unidadRobotica = this->robotController->ConsultarUnidad(serialId);
+		String^ selectedId = "";
+		String^ selectedName = "";
+		// Obtener el id del tipo de robot seleccionado en el ComboBox cmbTipoRobot, si se ha seleccionado alguno
+		if (cmbTipoRobot->SelectedIndex >= 0) {
+			// Obtener el ID del tipo de robot seleccionado en el ComboBox
+			selectedId = cmbTipoRobot->SelectedValue->ToString();
+			selectedName = cmbTipoRobot->Text; // Obtener el nombre del tipo de robot seleccionado
+		}
+
+		List<UnidadRobotica^>^ listaFiltrada = this->robotController->ConsultarIdTipo(serialId, selectedName);
 		// Crear una lista para mostrar el resultado en el DataGridView
 		List<UnidadRobotica^>^ listaUnidadRobaticas = gcnew List<UnidadRobotica^>();
-		if (unidadRobotica != nullptr) {
-			// Si se encuentra la unidad robótica, agregarlo a la lista
-			listaUnidadRobaticas->Add(unidadRobotica);
+		if (listaFiltrada != nullptr) {
+			// Mostrar los resultados en el DataGridView
+			mostrarGrilla(listaFiltrada);
 		}
 		else
 		{	// Si no se encuentra unidad robótica, mostrar un mensaje de error
 			MessageBox::Show("Por favor, ingrese un serialId.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 		}
-		// Mostrar los resultados en el DataGridView
-		mostrarGrilla(listaUnidadRobaticas);
 	}
 
 		   // Evento del botón Limpiar para limpiar el campo de búsqueda y mostrar todos los operadores
@@ -353,7 +411,7 @@ namespace SGELProdAutomView {
 	private: System::Void btnNuevo_Click(System::Object^ sender, System::EventArgs^ e) {
 		// Crear una nueva instancia del formulario de nuevo operador
 		// y mostrarlo como un formulario hijo dentro del contenedor MDI
-		frmNuevoUnidadRobotica^ nuevoUnidadRoboticaForm = gcnew frmNuevoUnidadRobotica(this->robotController);
+		frmNuevoUnidadRobotica^ nuevoUnidadRoboticaForm = gcnew frmNuevoUnidadRobotica(this->robotController, this->tipoRobotController);
 		nuevoUnidadRoboticaForm->ShowDialog(this);
 		// Llamar al método para cargar la lista de operadores nuevamente
 		List<UnidadRobotica^>^ listaUnidadRoboticas = this->robotController->ListarUnidades();
@@ -375,7 +433,7 @@ namespace SGELProdAutomView {
 			}
 			// Crear una nueva instancia del formulario de nuevo operador
 			// y mostrarlo como un formulario hijo dentro del contenedor MDI
-			frmEditarUnidadRobotica^ editarUnidadRoboticaForm = gcnew frmEditarUnidadRobotica(this->robotController, unidadSeleccionado);
+			frmEditarUnidadRobotica^ editarUnidadRoboticaForm = gcnew frmEditarUnidadRobotica(this->robotController, this->tipoRobotController, unidadSeleccionado);
 			editarUnidadRoboticaForm->ShowDialog();
 			// Llamar al m�todo para cargar la lista de operadores nuevamente
 			List<UnidadRobotica^>^ listaUnidadRoboticas = this->robotController->ListarUnidades();

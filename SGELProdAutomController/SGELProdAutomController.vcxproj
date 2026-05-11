@@ -112,6 +112,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="RobotController.h" />
+    <ClInclude Include="TipoRobotController.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SGE-LProdAutomModel\SGE-LProdAutomModel.vcxproj">
@@ -120,6 +121,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="RobotController.cpp" />
+    <ClCompile Include="TipoRobotController.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

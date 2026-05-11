@@ -24,6 +24,7 @@ namespace SGELProdAutomController {
         String^ ModificarUnidad(String^ serialId, String^ nuevoAlias, String^ nuevoTipo, EstadoOperativo nuevoEstado, String^ nuevaUbicacion);
 		// EliminarUnidad devuelve true si la eliminación fue exitosa, false si no se encuentra la unidad
         String^ EliminarUnidad(String^ serialId);
+        List<UnidadRobotica^>^ ConsultarIdTipo(String^ serialId, String^ tipoRobot);
 
         // Métodos auxiliares:
 		// ContarUnidades devuelve el número total de unidades registradas
