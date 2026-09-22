@@ -1,4 +1,4 @@
-#pragma once
+Ôªø#pragma once
 #include "frmMantUnidadRobotica.h"
 
 namespace SGELProdAutomView {
@@ -20,13 +20,13 @@ namespace SGELProdAutomView {
 		{
 			InitializeComponent();
 			//
-			//TODO: agregar cÛdigo de constructor aquÌ
+			//TODO: agregar c√≥digo de constructor aqu√≠
 			//
 		}
 
 	protected:
 		/// <summary>
-		/// Limpiar los recursos que se estÈn usando.
+		/// Limpiar los recursos que se est√©n usando.
 		/// </summary>
 		~frmPrincipal()
 		{
@@ -39,24 +39,26 @@ namespace SGELProdAutomView {
 	protected:
 	private: System::Windows::Forms::ToolStripMenuItem^ mantenimientoToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ unidadRoboticaToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ cerrarToolStripMenuItem;
 
 
 	private:
 		/// <summary>
-		/// Variable del diseÒador necesaria.
+		/// Variable del dise√±ador necesaria.
 		/// </summary>
 		System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// MÈtodo necesario para admitir el DiseÒador. No se puede modificar
-		/// el contenido de este mÈtodo con el editor de cÛdigo.
+		/// M√©todo necesario para admitir el Dise√±ador. No se puede modificar
+		/// el contenido de este m√©todo con el editor de c√≥digo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
 			this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
 			this->mantenimientoToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->unidadRoboticaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->cerrarToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -65,7 +67,10 @@ namespace SGELProdAutomView {
 			this->menuStrip1->Font = (gcnew System::Drawing::Font(L"Segoe UI", 13.8F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->menuStrip1->ImageScalingSize = System::Drawing::Size(20, 20);
-			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->mantenimientoToolStripMenuItem });
+			this->menuStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+				this->mantenimientoToolStripMenuItem,
+					this->cerrarToolStripMenuItem
+			});
 			this->menuStrip1->Location = System::Drawing::Point(0, 0);
 			this->menuStrip1->Name = L"menuStrip1";
 			this->menuStrip1->Padding = System::Windows::Forms::Padding(4, 2, 0, 2);
@@ -84,8 +89,15 @@ namespace SGELProdAutomView {
 			// 
 			this->unidadRoboticaToolStripMenuItem->Name = L"unidadRoboticaToolStripMenuItem";
 			this->unidadRoboticaToolStripMenuItem->Size = System::Drawing::Size(220, 30);
-			this->unidadRoboticaToolStripMenuItem->Text = L"Unidad robÛtica";
+			this->unidadRoboticaToolStripMenuItem->Text = L"Unidad rob√≥tica";
 			this->unidadRoboticaToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmPrincipal::unidadRoboticaToolStripMenuItem_Click);
+			// 
+			// cerrarToolStripMenuItem
+			// 
+			this->cerrarToolStripMenuItem->Name = L"cerrarToolStripMenuItem";
+			this->cerrarToolStripMenuItem->Size = System::Drawing::Size(77, 29);
+			this->cerrarToolStripMenuItem->Text = L"Cerrar";
+			this->cerrarToolStripMenuItem->Click += gcnew System::EventHandler(this, &frmPrincipal::cerrarToolStripMenuItem_Click);
 			// 
 			// frmPrincipal
 			// 
@@ -97,7 +109,7 @@ namespace SGELProdAutomView {
 			this->MainMenuStrip = this->menuStrip1;
 			this->Margin = System::Windows::Forms::Padding(2);
 			this->Name = L"frmPrincipal";
-			this->Text = L"Sistema de GestiÛn de Ensamblaje - LÌnea de ProducciÛn Automatizada de MecatrÛnic"
+			this->Text = L"Sistema de Gesti√≥n de Ensamblaje - L√≠nea de Producci√≥n Automatizada de Mecatr√≥nic"
 				L"a";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->menuStrip1->ResumeLayout(false);
@@ -114,5 +126,20 @@ namespace SGELProdAutomView {
 		unidadRoboticaForm->MdiParent = this; // Establecer el formulario principal como padre
 		unidadRoboticaForm->Show(); // Mostrar el formulario hijo
 	}
+private: System::Void cerrarToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
+	//Mensaje de confirmaci√≥n antes de cerrar la aplicaci√≥n
+	// Preguntar al usuario si estÔøΩ seguro de eliminar el registro
+	System::Windows::Forms::DialogResult respuesta = MessageBox::Show("¬øEst√° seguro de que desea terminar el programa?",
+		"Confirmaci√≥n de accis√≥n", MessageBoxButtons::YesNo, MessageBoxIcon::Question);
+
+	// Si el usuario selecciona "No", cancelar la operaci√≥n
+	if (respuesta == System::Windows::Forms::DialogResult::No)
+	{
+		return; // Salir del evento si el usuario cancela
+	}
+	//caso contrario:
+	//Funci√≥n que permite cerrar la aplicaci√≥n al hacer click en el bot√≥n "Cerrar" del men√∫
+	Application::Exit();
+}
 };
 }

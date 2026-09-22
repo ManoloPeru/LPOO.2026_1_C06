@@ -5,7 +5,7 @@
 namespace SGELProdAutomView {
 
 	using namespace System;
-	using namespace System::IO;
+	using namespace System::IO; // Se agrega esta directiva para poder usar la clase Path y Directory para manejar las rutas de los archivos de datos de tipos de robots, esto se puede modificar según sea necesario
 	using namespace System::ComponentModel;
 	using namespace System::Collections;
 	using namespace System::Collections::Generic;
@@ -49,23 +49,11 @@ namespace SGELProdAutomView {
 	private: System::Windows::Forms::Button^ btnEditar;
 	private: System::Windows::Forms::Button^ btnNuevo;
 	private: System::Windows::Forms::DataGridView^ dgvLista;
-
-
-
-
-
 	private: System::Windows::Forms::GroupBox^ groupBox1;
 	private: System::Windows::Forms::Button^ btnLimpiar;
-
 	private: System::Windows::Forms::Button^ btnBuscar;
 	private: System::Windows::Forms::TextBox^ txtSerialId;
-
 	private: System::Windows::Forms::Label^ label1;
-
-
-
-
-
 
 	private: RobotController^ robotController; // Variable para almacenar la instancia del controlador y poder realizar las operaciones de consulta, edición y eliminación de unidades robóticas
 	private: TipoRobotController^ tipoRobotController;	// Variable para almacenar la instancia del controlador de tipos de robots y poder cargar los tipos disponibles en el ComboBox cmbTipoRobot
